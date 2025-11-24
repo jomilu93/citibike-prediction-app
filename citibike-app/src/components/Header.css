@@ -1,0 +1,178 @@
+/* Header Component */
+.app-header-main {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-lg);
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+/* Hamburger Menu */
+.hamburger-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: transparent;
+  border: none;
+  color: var(--color-gray-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.hamburger-btn:hover {
+  background: var(--color-gray-100);
+}
+
+.hamburger-btn:active {
+  transform: scale(0.95);
+}
+
+/* CitiBike Logo */
+.citibike-logo {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Search Bar */
+.search-bar {
+  flex: 1;
+  max-width: 400px;
+  height: 40px;
+  background: var(--color-gray-100);
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 0 var(--spacing-lg);
+  margin-left: var(--spacing-xl);
+  margin-right: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.search-bar:hover {
+  background: var(--color-gray-200);
+}
+
+.search-bar:active {
+  transform: scale(0.98);
+}
+
+.search-icon {
+  color: var(--color-gray-500);
+  flex-shrink: 0;
+}
+
+.search-placeholder {
+  font-size: var(--font-size-base);
+  color: var(--color-gray-500);
+  font-weight: 400;
+}
+
+/* Route Summary in Header */
+.search-bar.has-route {
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-300);
+}
+
+.route-summary-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  text-align: left;
+}
+
+.route-text {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-gray-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edit-hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-gray-500);
+  font-weight: 400;
+}
+
+/* Profile Button */
+.profile-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  border: none;
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.profile-btn:hover {
+  background: var(--color-primary-dark);
+  transform: scale(1.05);
+}
+
+.profile-btn:active {
+  transform: scale(0.95);
+}
+
+/* Responsive */
+@media (max-width: 375px) {
+  .app-header-main {
+    padding: 0 var(--spacing-md);
+  }
+
+  .citibike-logo {
+    height: 24px;
+  }
+
+  .search-bar {
+    max-width: none;
+    margin-left: var(--spacing-md);
+    margin-right: var(--spacing-md);
+  }
+
+  .search-placeholder {
+    font-size: var(--font-size-sm);
+  }
+}
+
+@media (min-width: 768px) {
+  .app-header-main {
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-header-main {
+    max-width: 414px;
+  }
+}

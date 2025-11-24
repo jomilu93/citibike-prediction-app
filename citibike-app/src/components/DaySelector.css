@@ -1,0 +1,131 @@
+/* Day Selector Component */
+.day-selector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.day-selector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.day-selector-label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-gray-700);
+}
+
+.day-selector-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.day-action-btn {
+  padding: var(--spacing-xs) var(--spacing-md);
+  background: var(--color-gray-100);
+  color: var(--color-gray-700);
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.day-action-btn:hover {
+  background: var(--color-gray-200);
+}
+
+.day-action-btn.clear {
+  background: var(--color-error);
+  color: var(--color-white);
+}
+
+.day-action-btn.clear:hover {
+  background: #dc2626;
+}
+
+.day-action-btn:active {
+  transform: scale(0.95);
+}
+
+/* Day Chips */
+.day-chips {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.day-chip {
+  flex: 1;
+  min-width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  border: 2px solid var(--color-gray-300);
+  color: var(--color-gray-700);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.day-chip:hover {
+  border-color: var(--color-primary);
+  background: var(--color-gray-50);
+}
+
+.day-chip.selected {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
+  box-shadow: 0 4px 8px rgba(0, 71, 187, 0.2);
+}
+
+.day-chip.selected::after {
+  content: '✓';
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 12px;
+  color: var(--color-white);
+}
+
+.day-chip:active {
+  transform: scale(0.95);
+}
+
+/* Animation */
+.day-chip.selected {
+  animation: chipSelect 0.3s ease;
+}
+
+@keyframes chipSelect {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 375px) {
+  .day-chip {
+    min-width: 44px;
+    height: 44px;
+    font-size: 12px;
+  }
+}

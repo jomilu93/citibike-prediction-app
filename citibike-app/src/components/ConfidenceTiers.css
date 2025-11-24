@@ -1,0 +1,304 @@
+/* Confidence Tiers Component */
+.confidence-tiers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* Tier Badges */
+.tier-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  align-self: flex-start;
+}
+
+.tier-badge.guaranteed {
+  background: linear-gradient(135deg, var(--color-success) 0%, var(--color-success-dark) 100%);
+  color: var(--color-white);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.tier-badge.good {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.tier-badge.moderate {
+  background: #FED7AA;
+  color: #9A3412;
+}
+
+.tier-badge.low {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.badge-icon {
+  font-size: var(--font-size-lg);
+  line-height: 1;
+}
+
+.badge-text {
+  line-height: 1;
+}
+
+/* Tier Messages */
+.tier-message {
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+}
+
+.tier-message.guaranteed-message {
+  background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+  border: 2px solid var(--color-success);
+}
+
+.tier-message.good-message {
+  background: #FFFBEB;
+  border: 2px solid #F59E0B;
+}
+
+.tier-message.moderate-message {
+  background: #FFF7ED;
+  border: 2px solid #F97316;
+}
+
+.tier-message.low-message {
+  background: #FEF2F2;
+  border: 2px solid #EF4444;
+}
+
+.tier-title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-gray-900);
+  margin: 0 0 var(--spacing-sm) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.tier-icon {
+  font-size: var(--font-size-xl);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.tier-description {
+  font-size: var(--font-size-base);
+  color: var(--color-gray-700);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.tier-description strong {
+  color: var(--color-gray-900);
+  font-weight: 700;
+}
+
+/* Large Confidence Display */
+.confidence-display-large {
+  text-align: center;
+  padding: var(--spacing-xl);
+  background: var(--color-gray-50);
+  border-radius: var(--radius-lg);
+}
+
+.confidence-number {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: var(--spacing-sm);
+}
+
+.confidence-number.guaranteed-number {
+  color: var(--color-success);
+}
+
+.confidence-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-600);
+  font-weight: 600;
+}
+
+/* Peace of Mind Message */
+.tier-peace-of-mind {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-700);
+  text-align: center;
+  margin: var(--spacing-md) 0;
+  font-weight: 500;
+}
+
+/* Booking Options */
+.booking-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Tier Buttons */
+.btn-tier {
+  width: 100%;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  text-align: center;
+}
+
+.btn-tier:active {
+  transform: scale(0.98);
+}
+
+/* Guaranteed Button */
+.btn-guaranteed {
+  background: linear-gradient(135deg, var(--color-success) 0%, var(--color-success-dark) 100%);
+  color: var(--color-white);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  min-height: 64px;
+}
+
+.btn-guaranteed:hover {
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Primary Tier Button */
+.btn-primary-tier {
+  background: var(--color-purple);
+  color: var(--color-white);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+
+.btn-primary-tier:hover {
+  background: var(--color-purple-dark);
+  transform: translateY(-2px);
+}
+
+/* Secondary Tier Button */
+.btn-secondary-tier {
+  background: var(--color-white);
+  color: var(--color-gray-700);
+  border: 2px solid var(--color-gray-300);
+}
+
+.btn-secondary-tier:hover {
+  background: var(--color-gray-50);
+  border-color: var(--color-gray-400);
+}
+
+/* Booking Buttons */
+.btn-book {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: var(--color-white);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.btn-book:hover {
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-book-expensive {
+  background: #DC2626;
+  color: var(--color-white);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+.btn-book-expensive:hover {
+  background: #B91C1C;
+  transform: translateY(-2px);
+}
+
+.book-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  align-items: center;
+}
+
+.book-title {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+}
+
+.book-subtitle {
+  font-size: var(--font-size-xs);
+  opacity: 0.9;
+}
+
+/* Alternatives Button */
+.btn-alternatives {
+  background: #3B82F6;
+  color: var(--color-white);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+.btn-alternatives:hover {
+  background: #2563EB;
+  transform: translateY(-2px);
+}
+
+/* Link Button */
+.btn-link {
+  background: transparent;
+  color: var(--color-gray-600);
+  border: none;
+  padding: var(--spacing-md);
+  font-size: var(--font-size-sm);
+  min-height: 40px;
+}
+
+.btn-link:hover {
+  color: var(--color-gray-900);
+  text-decoration: underline;
+}
+
+/* Tier Notes/Warnings */
+.tier-note {
+  padding: var(--spacing-md);
+  background: #EFF6FF;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  color: #1E40AF;
+  text-align: center;
+  border: 1px solid #DBEAFE;
+}
+
+.tier-warning {
+  padding: var(--spacing-md);
+  background: #FEF2F2;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  color: #991B1B;
+  text-align: center;
+  border: 1px solid #FEE2E2;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 375px) {
+  .confidence-number {
+    font-size: 48px;
+  }
+
+  .btn-guaranteed {
+    font-size: var(--font-size-base);
+    min-height: 56px;
+  }
+}

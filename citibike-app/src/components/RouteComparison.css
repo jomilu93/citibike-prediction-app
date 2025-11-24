@@ -1,0 +1,300 @@
+/* Route Comparison */
+.route-comparison {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 85vh;
+}
+
+/* Header */
+.comparison-header {
+  padding: var(--spacing-xl);
+  border-bottom: 1px solid var(--color-gray-200);
+}
+
+.comparison-title {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  color: var(--color-gray-900);
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.comparison-description {
+  font-size: var(--font-size-base);
+  color: var(--color-gray-600);
+  margin: 0;
+}
+
+/* Routes Container */
+.routes-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Route Card */
+.route-card {
+  background: var(--color-white);
+  border: 2px solid var(--color-gray-300);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.route-card.original {
+  border-color: var(--color-gray-400);
+  opacity: 0.8;
+}
+
+.route-card.alternative {
+  border-color: var(--color-primary);
+}
+
+.route-card.has-guarantee {
+  border-color: var(--color-success);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+}
+
+/* Guarantee Badge */
+.guarantee-badge {
+  background: linear-gradient(135deg, var(--color-success) 0%, var(--color-success-dark) 100%);
+  color: var(--color-white);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Route Label */
+.route-label {
+  background: var(--color-gray-700);
+  color: var(--color-white);
+  padding: var(--spacing-xs) var(--spacing-lg);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Walk Time Badge */
+.walk-time-badge {
+  background: var(--color-primary);
+  color: var(--color-white);
+  padding: var(--spacing-xs) var(--spacing-lg);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Route Content */
+.route-content {
+  padding: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* Route Stations */
+.route-stations {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.station {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.station-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--color-white);
+  flex-shrink: 0;
+}
+
+.station-badge.origin {
+  background: var(--color-primary);
+}
+
+.station-badge.destination {
+  background: #FF6B35;
+}
+
+.station-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.station-name {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-gray-900);
+  line-height: 1.3;
+}
+
+.station-neighborhood {
+  font-size: var(--font-size-sm);
+  color: var(--color-gray-500);
+}
+
+.route-divider {
+  text-align: center;
+  font-size: var(--font-size-xl);
+  color: var(--color-gray-400);
+  margin: var(--spacing-sm) 0;
+}
+
+/* Confidence Section */
+.confidence-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.confidence-label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-gray-700);
+}
+
+.confidence-bar {
+  height: 8px;
+  background: var(--color-gray-200);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.confidence-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 0.5s ease;
+}
+
+.confidence-fill.high {
+  background: var(--color-success);
+}
+
+.confidence-fill.medium {
+  background: var(--color-warning);
+}
+
+.confidence-fill.low {
+  background: var(--color-error);
+}
+
+.confidence-value {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  text-align: right;
+}
+
+.confidence-value.high {
+  color: var(--color-success);
+}
+
+.confidence-value.medium {
+  color: var(--color-warning);
+}
+
+.confidence-value.low {
+  color: var(--color-error);
+}
+
+/* Route Actions */
+.route-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg);
+  border-top: 1px solid var(--color-gray-200);
+  background: var(--color-gray-50);
+}
+
+/* Alternatives Section */
+.alternatives-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.alternatives-title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--color-gray-900);
+  margin: 0;
+}
+
+.alternatives-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* Dismiss Button */
+.dismiss-btn {
+  margin: var(--spacing-lg) var(--spacing-xl) var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background: var(--color-white);
+  border: 2px solid var(--color-gray-300);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-gray-700);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 48px;
+}
+
+.dismiss-btn:hover {
+  background: var(--color-gray-50);
+  border-color: var(--color-gray-400);
+}
+
+.dismiss-btn:active {
+  transform: scale(0.98);
+}
+
+/* Animation */
+.route-card {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scrollbar styling */
+.routes-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.routes-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.routes-container::-webkit-scrollbar-thumb {
+  background: var(--color-gray-300);
+  border-radius: var(--radius-full);
+}
+
+.routes-container::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gray-400);
+}

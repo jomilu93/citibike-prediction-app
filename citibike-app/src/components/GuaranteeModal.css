@@ -8,8 +8,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
-  padding: 1rem;
+  z-index: var(--z-modal);
+  padding: var(--spacing-lg);
+  animation: fadeIn 0.3s ease;
 }
 
 .modal-content {
@@ -68,8 +69,15 @@
 }
 
 .modal-header h2 {
-  margin: 0;
+  margin: 0 0 8px 0;
   font-size: 1.75rem;
+}
+
+.modal-subtitle {
+  margin: 0;
+  font-size: 1.1rem;
+  opacity: 0.95;
+  font-weight: 500;
 }
 
 .modal-body {
@@ -87,6 +95,61 @@
   margin: 0 0 1rem 0;
   font-size: 1.25rem;
   color: #333;
+}
+
+.route-display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+}
+
+.route-station {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.station-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: white;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.station-badge.origin {
+  background: #0047BB;
+}
+
+.station-badge.destination {
+  background: #FF6B35;
+}
+
+.station-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+}
+
+.station-type {
+  font-size: 12px;
+  color: #666;
+}
+
+.route-arrow {
+  font-size: 24px;
+  color: #666;
+  margin: 0 8px;
 }
 
 .guarantee-details {
@@ -118,6 +181,37 @@
 
 .status-available {
   color: #22c55e !important;
+}
+
+.free-ride-callout {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+}
+
+.callout-icon {
+  font-size: 40px;
+  flex-shrink: 0;
+}
+
+.callout-content h4 {
+  margin: 0 0 8px 0;
+  color: #78350f;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.callout-content p {
+  margin: 0;
+  color: #78350f;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 500;
 }
 
 .guarantee-explanation {

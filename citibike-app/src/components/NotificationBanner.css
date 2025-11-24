@@ -1,0 +1,233 @@
+/* Notification Banner */
+.notification-banner {
+  position: fixed;
+  top: calc(60px + var(--spacing-lg));
+  left: var(--spacing-lg);
+  right: var(--spacing-lg);
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xl);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  z-index: var(--z-notification);
+  cursor: pointer;
+  animation: slideDownBanner 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.notification-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 25px 30px rgba(0, 0, 0, 0.2);
+}
+
+.notification-banner:active {
+  transform: translateY(0);
+}
+
+/* Type-specific styling */
+.notification-banner.guarantee {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: var(--color-white);
+  border-color: var(--color-success);
+}
+
+.notification-banner.warning {
+  background: #FFF7ED;
+  border-color: var(--color-warning);
+}
+
+.notification-banner.alternative {
+  background: #F0F9FF;
+  border-color: var(--color-primary);
+}
+
+.notification-banner.info {
+  border-color: var(--color-gray-200);
+}
+
+/* Notification Icon */
+.notification-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.notification-banner.guarantee .notification-icon {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.notification-banner.warning .notification-icon {
+  background: var(--color-warning);
+}
+
+.notification-banner.alternative .notification-icon {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.notification-banner.info .notification-icon {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* Content */
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-title {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  margin-bottom: var(--spacing-xs);
+  line-height: 1.4;
+}
+
+.notification-banner.guarantee .notification-title {
+  color: var(--color-white);
+}
+
+.notification-banner.warning .notification-title {
+  color: var(--color-gray-900);
+}
+
+.notification-banner.alternative .notification-title {
+  color: var(--color-gray-900);
+}
+
+.notification-message {
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+  margin-bottom: var(--spacing-xs);
+}
+
+.notification-banner.guarantee .notification-message {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.notification-banner.warning .notification-message {
+  color: var(--color-gray-700);
+}
+
+.notification-banner.alternative .notification-message {
+  color: var(--color-gray-700);
+}
+
+.notification-route {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  margin-top: var(--spacing-sm);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  display: inline-block;
+}
+
+.notification-banner.guarantee .notification-route {
+  background: rgba(255, 255, 255, 0.25);
+  color: var(--color-white);
+}
+
+.notification-banner.warning .notification-route {
+  background: var(--color-white);
+  color: var(--color-gray-900);
+}
+
+.notification-banner.alternative .notification-route {
+  background: var(--color-white);
+  color: var(--color-gray-900);
+}
+
+.notification-confidence {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  margin-top: var(--spacing-xs);
+  opacity: 0.9;
+}
+
+/* Close Button */
+.notification-close {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 0, 0, 0.1);
+  border: none;
+  color: currentColor;
+  font-size: 24px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s;
+}
+
+.notification-close:hover {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.notification-close:active {
+  transform: scale(0.9);
+}
+
+.notification-banner.guarantee .notification-close {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--color-white);
+}
+
+.notification-banner.guarantee .notification-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Animation */
+@keyframes slideDownBanner {
+  from {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+  .notification-banner {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    max-width: 500px;
+  }
+
+  .notification-banner:hover {
+    transform: translateX(-50%) translateY(-2px);
+  }
+
+  .notification-banner:active {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@media (min-width: 1024px) {
+  .notification-banner {
+    max-width: 414px;
+  }
+}
+
+/* Safe area support */
+@supports (padding: max(0px)) {
+  .notification-banner {
+    top: max(calc(60px + var(--spacing-lg)), calc(60px + env(safe-area-inset-top) + var(--spacing-sm)));
+  }
+}
